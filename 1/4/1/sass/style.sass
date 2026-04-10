@@ -1,0 +1,4 @@
+.number-list
+  @for $i from 1 through 100
+    li:nth-child(#{$i})
+      color: rgb($i, 256 - $i, 0)

@@ -1,0 +1,113 @@
+@m-spacing: 30px;
+@p-spacing: 30px;
+@min-height-nav: 100px;
+@min-height-header: 55px;
+@min-height-footer: 100px;
+@min-height-characteristics: 500px;
+@frame-color: #ebebeb;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    --m-spacing: @{m-spacing};
+    --p-spacing: @{p-spacing};
+    --min-height-nav: @{min-height-nav};
+    --min-height-header: @{min-height-header};
+    --min-height-footer: @{min-height-footer};
+    --min-height-characteristics: @{min-height-characteristics};
+    --frame-color: @{frame-color};
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header {
+    align-items: center;
+    justify-content: center;
+    min-height: var(--min-height-header);
+    display: flex;
+}
+
+nav {
+    background-color: var(--frame-color);
+    min-height: var(--min-height-nav);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    padding-top: calc(var(--min-height-header) + var(--min-height-nav) + var(--m-spacing));
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--m-spacing);
+}
+
+.characteristics {
+    background-color: var(--frame-color);
+    text-align: center;
+    padding: var(--p-spacing) var(--p-spacing);
+    width: 100%;
+    min-height: var(--min-height-characteristics);
+
+    p {
+        margin: 10px 0;
+        text-align: left;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.columns-row {
+    display: flex;
+    width: 100%;
+    gap: var(--m-spacing);
+}
+
+.column {
+    flex: 1;
+    background-color: var(--frame-color);
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: var(--m-spacing);
+    text-align: center;
+    cursor: default;
+}
+
+footer {
+    background-color: var(--frame-color);
+    text-align: center;
+    width: 100%;
+    min-height: var(--min-height-footer);
+    margin-top: var(--m-spacing);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

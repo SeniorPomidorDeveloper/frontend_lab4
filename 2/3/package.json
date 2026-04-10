@@ -1,0 +1,5 @@
+{
+"scripts": {
+    "watch:ts": "tsc --watch"
+}
+}

@@ -1,0 +1,9 @@
+.number-list {
+  .generate-colors(@n, @i: 1) when (@i <= @n) {
+    li:nth-child(@{i}) {
+      color: rgb(@i, 256 - @i, 0);
+    }
+    .generate-colors(@n, (@i + 1));
+  }
+  .generate-colors(100);
+}
